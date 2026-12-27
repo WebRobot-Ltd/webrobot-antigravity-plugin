@@ -19,6 +19,15 @@ You need a WebRobot account that belongs to an organization. Access is by invita
 agy plugin install https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin
 ```
 
+This command needs [Git](https://git-scm.com/downloads). Without Git, on Windows (PowerShell):
+
+```powershell
+cd $env:TEMP
+curl.exe -L -o webrobot.zip https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin/archive/refs/heads/main.zip
+Expand-Archive webrobot.zip -DestinationPath . -Force
+agy plugin install .\webrobot-antigravity-plugin-main
+```
+
 When Antigravity connects to the `webrobot` server, it opens the WebRobot sign-in page. Sign in and choose **Connect**:
 Antigravity then works in your organization, with your role. No API key is needed. You can disconnect it at any time from
 your profile in the WebRobot console.
