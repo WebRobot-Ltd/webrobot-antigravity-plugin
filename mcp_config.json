@@ -1,18 +1,7 @@
 {
   "mcpServers": {
     "webrobot": {
-      "url": "https://mcp-pro.webrobot.eu/mcp",
-      "headers": {
-        "X-API-Key": "${WEBROBOT_API_KEY}"
-      },
-      "variables": [
-        {
-          "name": "WEBROBOT_API_KEY",
-          "title": "WebRobot API key",
-          "description": "Your key as key_id:secret, for an organization enabled for the complete version.",
-          "link": "https://www.webrobot.eu/dashboard/api"
-        }
-      ]
+      "url": "https://mcp-pro.webrobot.eu/mcp"
     }
   }
 }

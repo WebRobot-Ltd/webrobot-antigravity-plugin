@@ -6,17 +6,16 @@ that work on your data; fine-tune open-weight models and serve them; publish ver
 or on your own (BYOC).
 
 > **This is the `full` branch: the complete version, on `https://mcp-pro.webrobot.eu/mcp`.** Pipelines can also use a real
-> browser and rotating exits for the public pages that need them. It works with an API key and only for the organizations
-> enabled for it. The standard version, with account sign-in and no key, is on the
-> [`main` branch](https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin).
+> browser and rotating exits for the public pages that need them. It works only for the organizations enabled for it. The
+> standard version is on the [`main` branch](https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin).
 
 The plugin is a set of skills plus the hosted WebRobot MCP server. It has no code of its own and starts nothing on your
 computer.
 
 ## Before you start
 
-You need a WebRobot account in an organization enabled for the complete version, and an API key (`key_id:secret`) from
-[Developer → API](https://www.webrobot.eu/dashboard/api). What the key can do is limited to its organization and role.
+You need a WebRobot account in an organization enabled for the complete version: it is included with a paid plan
+and with the trial.
 
 ## Install
 
@@ -33,10 +32,21 @@ Expand-Archive webrobot-full.zip -DestinationPath . -Force
 agy plugin install .\webrobot-antigravity-plugin-full
 ```
 
-Antigravity installs the plugin turned off, because it needs the key: open `/plugin`, turn on **webrobot** and enter the
-**WebRobot API key**. This version replaces the standard one, if you had it installed.
+When Antigravity connects to the `webrobot` server, it opens the WebRobot sign-in page. Sign in and choose **Connect**:
+Antigravity then works in your organization, with your role. You can disconnect it at any time from your profile in the
+WebRobot console. This version replaces the standard one, if you had it installed.
 
 To check the connection, ask: *Who am I on WebRobot?*
+
+### With an API key instead
+
+Where nobody can sign in, for example on a server, use a key (`key_id:secret`) from
+[Developer → API](https://www.webrobot.eu/dashboard/api). Install the plugin for its skills, leave its own
+server signed out, and add the server with the key:
+
+```bash
+agy mcp add --header "X-API-Key: YOUR_KEY_ID:YOUR_SECRET" webrobot-key https://mcp-pro.webrobot.eu/mcp
+```
 
 ## Example workflows
 
@@ -70,7 +80,7 @@ To check the connection, ask: *Who am I on WebRobot?*
 
 ## Data
 
-Requests go to WebRobot with your API key, and your data stays in your WebRobot organization.
+Requests go to WebRobot with the access you gave when you signed in, or with your API key, and your data stays in your WebRobot organization.
 What the tools answer is read by the model you use in Antigravity. [Privacy policy](https://www.webrobot.eu/trust/privacy).
 
 ## License
