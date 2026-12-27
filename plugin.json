@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "webrobot",
+  "displayName": "WebRobot AI Lab",
+  "version": "0.1.0",
+  "description": "Build and run data pipelines on public sources, query the datasets with SQL, run AI agents on your data and publish apps, on WebRobot's cloud or your own.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Who am I on WebRobot, and which projects and datasets do I have?",
+    "Build a pipeline that collects the books and prices from books.toscrape.com into a dataset",
+    "Show my latest WebRobot job runs and explain why the failed ones failed"
+  ],
+  "author": {
+    "name": "WebRobot Ltd",
+    "email": "support@webrobot.eu",
+    "url": "https://www.webrobot.eu"
+  },
+  "homepage": "https://docs.webrobot.eu",
+  "repository": "https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "etl",
+    "data-pipelines",
+    "datasets",
+    "sql",
+    "agents",
+    "fine-tuning",
+    "apps",
+    "mcp"
+  ]
+}
