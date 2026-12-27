@@ -26,13 +26,13 @@ WebRobot turns data from public web pages, files, databases and open-data APIs i
 | **Analytics** | Saved analysis reports over the organization's datasets; sentiment views over collected text. | `webrobot-setup` (tool map) |
 | **Python extensions** | Custom row or dataframe logic inside a pipeline, without writing Scala. | `webrobot-python-extension` |
 
-Organizations, users, API keys, billing, connected cloud accounts and knowledge bases are managed in the WebRobot console (https://www.webrobot.eu), not through this plugin.
+Organizations, users, API keys, billing, cloud-credential secrets and knowledge bases are managed in the WebRobot console (https://www.webrobot.eu), not through this plugin.
 
 ## How it runs
 
 - Pipelines run on **Apache Spark** on Kubernetes, for volumes one machine cannot hold.
 - Agent runs, model training and model serving run as isolated jobs; GPU work runs on rented GPUs for the duration of the job only.
-- Every organization is isolated: you see and change only the data of the organization you signed in with.
+- Every organization is isolated: an API key sees and changes only its own organization's data.
 
 ## Delivery modes
 
@@ -57,7 +57,7 @@ SaaS usage is billed as prepaid credits (1 credit = €0.01) on top of the base.
 
 ## Access
 
-- **MCP**: the plugin's `webrobot` server (`https://mcp-data.webrobot.eu/mcp`); setup and task map in `webrobot-setup`.
+- **MCP**: the plugin's `webrobot` server (`https://mcp-pro.webrobot.eu/mcp`); setup and task map in `webrobot-setup`.
 - **REST API and console**: https://www.webrobot.eu, docs at https://docs.webrobot.eu.
 
 ## How it differs

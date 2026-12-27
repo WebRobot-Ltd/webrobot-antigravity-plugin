@@ -1,6 +1,6 @@
 ---
 name: "webrobot-setup"
-description: "Connect Antigravity to WebRobot and find the right MCP tool for a task. Covers signing in, verifying the connection with getCurrentUser, and a task-to-tool map (projects and jobs, pipelines, datasets and SQL, agents, fine-tuning and LLM gateway, vertical apps, app hosting, sentiment, analytics reports) with exact tool names. Use first when the user is getting started, when a WebRobot tool call fails with 401/403/404, or when you don't know which tool covers a task."
+description: "Connect Antigravity to WebRobot and find the right MCP tool for a task. Covers the API key (the plugin's \"WebRobot API key\" option), verifying the connection with getCurrentUser, and a task-to-tool map (projects and jobs, pipelines, datasets and SQL, agents, fine-tuning and LLM gateway, vertical apps, app hosting, sentiment, analytics reports) with exact tool names. Use first when the user is getting started, when a WebRobot tool call fails with 401/403/404, or when you don't know which tool covers a task."
 argument-hint: "[what to set up or do, e.g. \"connect my account\" or \"which tool runs a job\"]"
 user-invocable: true
 ---
@@ -11,16 +11,18 @@ user-invocable: true
 
 The plugin's MCP server is called `webrobot`:
 
-- URL: `https://mcp-data.webrobot.eu/mcp`
-- Access: the user signs in with their WebRobot account; no API key is needed
+- URL: `https://mcp-pro.webrobot.eu/mcp`
+- Auth header: `X-API-Key`, filled from the plugin's **WebRobot API key** option
 
-Antigravity opens the WebRobot sign-in page in the browser; the user logs in and chooses Connect. If the sign-in does not open by itself, the user opens `/plugin`, expands webrobot under Installed and chooses Sign in. The user can disconnect Antigravity from their profile in the WebRobot console, and connect again by signing in again.
+Antigravity asks for the key when the plugin is enabled. To enter or change it, open `/plugin`, expand webrobot under Installed and configure its MCP server.
 
-**Scope:** the access is for one organization, the user's; every tool lists, creates and queries only that organization's resources. The user's role (viewer < developer < admin) decides what may be changed.
+The value is the key id and the secret joined by a colon (`key_id:secret`), exactly as the console shows it. The secret alone, or `key_id.secret`, answers 401. Keys are created in the console under **Developer → API**.
+
+**Scope:** a key belongs to one organization; every tool lists, creates and queries only that organization's resources. The key's role (viewer < developer < admin) decides what it may change.
 
 ### Verify
 
-Call `getCurrentUser` (no parameters). It returns the user, organization and role of the signed-in user. Always do this first: if the organization is wrong, the user signed in with another account.
+Call `getCurrentUser` (no parameters). It returns the user, organization and role behind the key. Always do this first: if the organization is wrong, the wrong key is configured.
 
 ## 2. Task → tool map
 
@@ -80,7 +82,7 @@ Tool names come from the API's operation ids. A `_1`/`_2` suffix marks a differe
 | Run status / logs / cancel | `status` (`eid`), `executionLogs_1` (`eid`, `tail`), `cancel` (`eid`) |
 | Recent runs | `listExecutions` (`limit`) |
 | Schedule (ask first: each run costs credits) | `agentSchedule` (`name`, `cronExpr`, `profileId`, `inputs`, `maxBudgetUsd`, `enabled`); remove with `deleteAgenticSchedule` (`name`) |
-| External triggers (admin) | `listTriggers`, `createTrigger` (`label`, `engine`, `profileId` or `projectId`+`jobId`), `deleteTrigger` (`id`) |
+| Webhook triggers (admin) | `listTriggers`, `createTrigger` (`label`, `engine`, `profileId` or `projectId`+`jobId`), `deleteTrigger` (`id`) |
 | Link a profile to a pipeline agent | `getAgenticProfileLink`, `setAgenticProfileLink`, `listAgentsForProfile`, `getCachedPipeline` |
 
 Agent profiles may list only MCP servers on `*.webrobot.eu`.
@@ -91,7 +93,7 @@ Agent profiles may list only MCP servers on `*.webrobot.eu`.
 | Define a fine-tuning and get its cost ceiling | `manifestValidate` / `manifestApply` with `kind: FineTuning` |
 | Start (after the user confirms the ceiling) / status / list / cancel | `fineTuningStart` (`id`), `fineTuningStatus` (`id`), `fineTuningList`, `fineTuningCancel` (`id`) |
 | Serve an open-weight model or adapter (ask first: hourly cost) | `llmGatewayServe` (`model`, `gpu`, `hours`, `adapter`, `name`) |
-| Served models / stop / usage | `llmGatewayDeployments`, `llmGatewayStop` (`execution_id`), `llmGatewayUsage` (`hours`) |
+| Served models / stop / token usage | `llmGatewayDeployments`, `llmGatewayStop` (`execution_id`), `llmGatewayUsage` (`hours`) |
 
 ### Vertical apps (details: `webrobot-app-builder`)
 | Task | Tool |
@@ -131,12 +133,12 @@ A report row is the archive of an analysis; the analysis itself is an agent run 
 |---|---|
 | How the organization runs (SaaS or BYOC), run preferences, dedicated cluster | `byocStatus` |
 | Choose the cloud account and machines for runs | `byocSetRunPreferences` (`cloud_credential_id`, `vm_count`, `vm_lifecycle`): the three are saved together, so read `byocStatus` first and pass all three; confirm with the user (machines are billed by their provider) |
-| Connected cloud accounts (names only) | `getAllCloudCredentials` (`provider`), `getCloudCredentialsByProvider` (`provider`) |
+| Saved cloud credentials (names only, never secrets) | `getAllCloudCredentials` (`provider`), `getCloudCredentialsByProvider` (`provider`) |
 | Dedicated clusters (read) | `mine_1`, `list_6` (`status`, `license`), `get_1` (`id`), `listNodes` (`id`), `listNetworkNodes` (`id`) |
 
 With BYOC on, `executeJob` needs nothing extra: the run machines are created in the organization's cloud account and removed at the end; expect a few minutes of provisioning before the job starts.
 
-**Not available in this plugin:** API keys, organizations and users, billing and credits, connecting cloud accounts (done in the console only), knowledge/RAG indexes, external MCP servers and browser sessions are managed in the WebRobot console (https://www.webrobot.eu).
+**Not available in this plugin:** API keys, organizations and users, billing and credits, creating or editing cloud credentials (secrets are entered in the console only), knowledge/RAG indexes, external MCP servers are managed in the WebRobot console (https://www.webrobot.eu).
 
 ## 3. End-to-end: a CSV in, a pipeline run, results out
 
@@ -151,7 +153,7 @@ With BYOC on, `executeJob` needs nothing extra: the run machines are created in 
 
 | Symptom | Cause / fix |
 |---|---|
-| **401** on every call | The user has not signed in, or disconnected Antigravity in the console: ask them to connect WebRobot again and sign in. |
+| **401** on every call | The **WebRobot API key** option is empty, not in `key_id:secret` form, or the key was revoked. Fix it in `/plugin` → `webrobot` and restart. |
 | **403** | Role too low (viewers can't create or run), or the resource belongs to another organization. Check `getCurrentUser`. |
 | **404** on something visible in the console | It belongs to another organization (cross-org reads answer 404), or the id is wrong. |
 | **402** on `executeJob` / `agentRun` | Out of credits or plan limit; top up in the console. |

@@ -5,32 +5,25 @@ public web pages, files and open-data APIs; query the datasets they produce with
 that work on your data; fine-tune open-weight models and serve them; publish vertical apps. It runs on WebRobot's cloud
 or on your own (BYOC).
 
-The plugin is a set of skills plus the hosted WebRobot MCP server, `https://mcp-data.webrobot.eu/mcp`. It has no code of
-its own and starts nothing on your computer.
+> **This is the `full` branch: the complete version, on `https://mcp-pro.webrobot.eu/mcp`.** Pipelines can also use a real
+> browser and rotating exits for the public pages that need them. It works with an API key and only for the organizations
+> enabled for it. The standard version, with account sign-in and no key, is on the
+> [`main` branch](https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin).
+
+The plugin is a set of skills plus the hosted WebRobot MCP server. It has no code of its own and starts nothing on your
+computer.
 
 ## Before you start
 
-You need a WebRobot account that belongs to an organization. Access is by invitation:
-[request one](https://www.webrobot.eu/contact?topic=invite) or [see the plans](https://www.webrobot.eu/pricing).
+You need a WebRobot account in an organization enabled for the complete version, and an API key (`key_id:secret`) from
+[Developer → API](https://www.webrobot.eu/dashboard/api). What the key can do is limited to its organization and role.
 
 ## Install
 
-```bash
-agy plugin install https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin
-```
+@@INSTALL@@
 
-This command needs [Git](https://git-scm.com/downloads). Without Git, on Windows (PowerShell):
-
-```powershell
-cd $env:TEMP
-curl.exe -L -o webrobot.zip https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin/archive/refs/heads/main.zip
-Expand-Archive webrobot.zip -DestinationPath . -Force
-agy plugin install .\webrobot-antigravity-plugin-main
-```
-
-When Antigravity connects to the `webrobot` server, it opens the WebRobot sign-in page. Sign in and choose **Connect**:
-Antigravity then works in your organization, with your role. No API key is needed. You can disconnect it at any time from
-your profile in the WebRobot console.
+Antigravity installs the plugin turned off, because it needs the key: open `/plugin`, turn on **webrobot** and enter the
+**WebRobot API key**. This version replaces the standard one, if you had it installed.
 
 To check the connection, ask: *Who am I on WebRobot?*
 
@@ -58,14 +51,15 @@ To check the connection, ask: *Who am I on WebRobot?*
 
 ## Safety
 
-- Pipelines built with this plugin fetch public pages over plain HTTP: no browser automation, no logins, no paywalls.
+- Pipelines collect public pages only: no logins, no paywalls. Pages that need JavaScript or a regional exit are read with
+  a real browser; captchas are handed to a person.
 - WebRobot agents may connect only to WebRobot's own MCP servers.
 - The skills ask for your confirmation before actions that spend money: job and agent runs, fine-tuning, model serving
   and publishing.
 
 ## Data
 
-Requests go to WebRobot with the access you gave when you signed in, and your data stays in your WebRobot organization.
+Requests go to WebRobot with your API key, and your data stays in your WebRobot organization.
 What the tools answer is read by the model you use in Antigravity. [Privacy policy](https://www.webrobot.eu/trust/privacy).
 
 ## License
