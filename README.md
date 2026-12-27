@@ -1,4 +1,4 @@
-# WebRobot AI Lab for Google Antigravity
+# WebRobot AI Lab for Google Antigravity (complete version)
 
 Use the [WebRobot](https://www.webrobot.eu) data and agent platform from Antigravity: build and run data pipelines over
 public web pages, files and open-data APIs; query the datasets they produce with SQL; design, run and schedule agents
@@ -20,7 +20,18 @@ You need a WebRobot account in an organization enabled for the complete version,
 
 ## Install
 
-@@INSTALL@@
+```bash
+agy plugin install https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin/tree/full
+```
+
+This command needs [Git](https://git-scm.com/downloads). Without Git, on Windows (PowerShell):
+
+```powershell
+cd $env:TEMP
+curl.exe -L -o webrobot-full.zip https://github.com/WebRobot-Ltd/webrobot-antigravity-plugin/archive/refs/heads/full.zip
+Expand-Archive webrobot-full.zip -DestinationPath . -Force
+agy plugin install .\webrobot-antigravity-plugin-full
+```
 
 Antigravity installs the plugin turned off, because it needs the key: open `/plugin`, turn on **webrobot** and enter the
 **WebRobot API key**. This version replaces the standard one, if you had it installed.
