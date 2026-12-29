@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "webrobot",
   "displayName": "WebRobot AI Lab",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Build and run data pipelines on public sources, query the datasets with SQL, run AI agents on your data and publish apps, on WebRobot's cloud or your own.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
