@@ -10,8 +10,12 @@ its own and starts nothing on your computer.
 
 ## Before you start
 
-You need a WebRobot account that belongs to an organization. Access is by invitation:
-[request one](https://www.webrobot.eu/contact?topic=invite) or [see the plans](https://www.webrobot.eu/pricing).
+You need a WebRobot account that belongs to an organization. Accounts open by invitation:
+[request yours with the code `ANTIGRAVITY`](https://www.webrobot.eu/register?ref=ANTIGRAVITY) or [see the plans](https://www.webrobot.eu/pricing).
+
+> **Trial: €1 for up to 3 months.** Write *"€1 trial"* in the request. It runs in your own cloud account, and your
+> cloud and AI model costs stay with your providers. Nothing renews by itself. Places are limited and we choose the
+> participants; the full conditions are on the [request page](https://www.webrobot.eu/register?ref=ANTIGRAVITY).
 
 ## Install
 
